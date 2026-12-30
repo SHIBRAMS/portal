@@ -130,7 +130,14 @@ function WorkMedia({ media, title }) {
   if (media.type === 'video') {
     return <video src={media.src} autoPlay loop muted playsInline />;
   }
-  return <img src={media.src} alt={title} loading="lazy" />;
+  return (
+    <img
+      src={media.src}
+      alt={title}
+      loading="lazy"
+      style={media.fit ? { objectFit: media.fit, background: media.background } : undefined}
+    />
+  );
 }
 
 function WorkCard({ work }) {

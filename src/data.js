@@ -18,7 +18,7 @@ export const brand = {
 
 // media の種類
 //   { type: "video",   src: "/images/xxx.mp4" }     … 自動再生のループ動画
-//   { type: "image",   src: "/images/xxx.webp" }    … 画像
+//   { type: "image",   src: "/images/xxx.webp" }    … 画像（fit: "contain" を足すと切らずに全体を表示）
 //   { type: "youtube", id: "YouTubeの動画ID" }      … YouTube埋め込み
 //   null                                            … タイトル入りの仮画像
 // links の url が "" のものは「準備中」表示になります。
@@ -79,7 +79,8 @@ export const works = [
     descriptionEn:
       "Accessories and world assets for VRChat and Resonite, made by akiRAM and soncho and available on BOOTH.",
     credits: "akiRAM & soncho",
-    media: { type: "image", src: "/images/booth-shop.webp" },
+    // fit: "contain" で画像を切らずに全体を表示（余白は background の色で埋める）
+    media: { type: "image", src: "/images/booth-shop.webp", fit: "contain", background: "#f7c66b" },
     links: [{ label: "BOOTH", url: "https://shibrams.booth.pm/", primary: true }],
   },
   {
