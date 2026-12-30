@@ -19,19 +19,23 @@ npm install
 npm run dev
 ```
 
-## 公開（Cloudflare Pages）
+## 公開（GitHub Pages ＋ Cloudflare DNS）
 
-Cloudflare のダッシュボードで Workers & Pages → Create → Pages → 「Connect to Git」から、GitHub の SHIBRAMS/portal を選びます（プライベートリポジトリのままで大丈夫です）。
+main に push すると GitHub Actions（`.github/workflows/deploy.yml`）がビルドして GitHub Pages に公開します。
+公開URLは https://shibrams.3dcg.love/ （`public/CNAME` で指定）。
 
-| 項目 | 値 |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | `React (Vite)`（または None） |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | （空のまま） |
+### GitHub 側（Settings → Pages）
 
-- Node のバージョンは `.node-version`（22）で指定済みです。
-- main に push するたびに自動で公開されます。
-- 公開URLは `https://<プロジェクト名>.pages.dev`。独自ドメインは Pages プロジェクトの Custom domains で追加します。
-- 1ページだけのサイトなので、`_redirects` などのルーティング設定は不要です。
+- Source: `GitHub Actions`
+- Custom domain: `shibrams.3dcg.love`
+- 証明書が発行されたら `Enforce HTTPS` をオン
+
+### Cloudflare 側（3dcg.love の DNS）
+
+| Type | Name | Target | Proxy |
+| --- | --- | --- | --- |
+| CNAME | `shibrams` | `shibrams.github.io` | DNS only（グレーの雲） |
+
+GitHub が HTTPS の証明書を発行できるよう、プロキシはオフ（DNS only）にしておきます。
+
+Node のバージョンは `.node-version`（22）で指定しています。
