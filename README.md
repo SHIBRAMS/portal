@@ -19,13 +19,19 @@ npm install
 npm run dev
 ```
 
-## 公開（GitHub Pages）
+## 公開（Cloudflare Pages）
 
-プライベートリポジトリで Pages を使うには、Organization（SHIBRAMS）のプランが GitHub Team 以上である必要があります（Free はパブリックリポジトリのみ）。
-Team の Organization では、リポジトリがプライベートでもサイト自体は誰でも見られます。
+Cloudflare のダッシュボードで Workers & Pages → Create → Pages → 「Connect to Git」から、GitHub の SHIBRAMS/portal を選びます（プライベートリポジトリのままで大丈夫です）。
 
-1. Settings → Pages → Source を「GitHub Actions」にする
-2. Actions → 「Deploy to GitHub Pages」→ Run workflow
-3. 独自ドメインを使うなら `public/CNAME` にドメインを1行で書き、DNS に CNAME（`shibrams.github.io`）を追加
-4. 独自ドメインを使わず `https://shibrams.github.io/portal/` で公開するなら `vite.config.js` の `base` を `'/portal/'` に変える
-5. 自動公開にしたいときは `.github/workflows/deploy.yml` の push のコメントを外す
+| 項目 | 値 |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | `React (Vite)`（または None） |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | （空のまま） |
+
+- Node のバージョンは `.node-version`（22）で指定済みです。
+- main に push するたびに自動で公開されます。
+- 公開URLは `https://<プロジェクト名>.pages.dev`。独自ドメインは Pages プロジェクトの Custom domains で追加します。
+- 1ページだけのサイトなので、`_redirects` などのルーティング設定は不要です。
