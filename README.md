@@ -4,7 +4,7 @@ SHIBRAMS（akiRAM と soncho の制作ブランド）の1ページサイト。�
 
 ## 中身を変える
 
-`src/data.js` の `TODO` を埋めるだけです。空のままの項目は「準備中」と表示されます。
+`src/data.js` の `TODO` を埋めるだけです。文章は `{ en, ja }` で英語と日本語を書きます（ページは毎回英語で開き、右上のスイッチで切り替え。選択はどこにも保存しません）。空のままの項目は「準備中」と表示されます。
 
 - ロゴ: `brand.logoUrl`（今は `public/images/shibrams_logo.webp`）。テーマカラーは `src/index.css` の `--accent`（#F0A500）
 - 作品: `works`（1つコピーして書き換えれば増やせる。上から書いた順に表示）

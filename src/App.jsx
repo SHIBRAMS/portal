@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { PiSparkle, PiEnvelope, PiXLogo, PiArrowSquareOut } from 'react-icons/pi';
-import { brand, works, contact } from './data';
+import { brand, works, contact, ui } from './data';
 import './index.css';
 
 const fadeInUp = {
@@ -12,12 +12,43 @@ const fadeInUp = {
 
 const stagger = { animate: { transition: { staggerChildren: 0.1 } } };
 
+// 表示言語。毎回英語で開き、切り替えはそのページを見ている間だけ有効（どこにも保存しない）。
+const LangContext = createContext('en');
+
+// { en, ja } なら今の言語の方を、ただの文字列ならそのまま返す
+function useText() {
+  const lang = useContext(LangContext);
+  return (value) => (value && typeof value === 'object' ? value[lang] ?? value.en : value);
+}
+
+function LangSwitch({ lang, setLang }) {
+  return (
+    <div className="lang-switch" role="group" aria-label="Language">
+      {[
+        ['en', 'English'],
+        ['ja', '日本語'],
+      ].map(([code, label]) => (
+        <button
+          key={code}
+          type="button"
+          className={lang === code ? 'active' : ''}
+          aria-pressed={lang === code}
+          onClick={() => setLang(code)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function MaybeLink({ href, children, className, external = true }) {
+  const t = useText();
   if (!href) {
     return (
       <span className={`${className} is-pending`} aria-disabled="true">
         {children}
-        <span className="pending-label">準備中</span>
+        <span className="pending-label">{t(ui.pending)}</span>
       </span>
     );
   }
@@ -40,6 +71,7 @@ function buildAddress(email) {
 }
 
 function EmailCard({ email }) {
+  const t = useText();
   const [address, setAddress] = useState('');
   const ready = Boolean(email?.user && email?.domain);
 
@@ -50,7 +82,7 @@ function EmailCard({ email }) {
       </div>
       <div className="contact-info">
         <h3>Email</h3>
-        {ready && !address && <p>クリックでアドレスを表示 / Click to show</p>}
+        {ready && !address && <p>{t(ui.showEmail)}</p>}
         {address && <p>{address}</p>}
       </div>
     </>
@@ -60,7 +92,7 @@ function EmailCard({ email }) {
     return (
       <span className="glass-panel contact-card is-pending" aria-disabled="true">
         {card}
-        <span className="pending-label">準備中</span>
+        <span className="pending-label">{t(ui.pending)}</span>
       </span>
     );
   }
@@ -86,6 +118,7 @@ function EmailCard({ email }) {
 }
 
 function Hero() {
+  const t = useText();
   return (
     <section className="hero-section">
       <motion.div
@@ -101,14 +134,14 @@ function Hero() {
           <span className="text-gradient">{brand.name}</span>
         </h1>
         <p className="hero-subtitle">{brand.tagline}</p>
-        <p className="hero-description">{brand.description}</p>
-        <p className="hero-description en">{brand.descriptionEn}</p>
+        <p className="hero-description">{t(brand.description)}</p>
       </motion.div>
     </section>
   );
 }
 
 function WorkMedia({ media, title }) {
+  const reduceMotion = useReducedMotion();
   if (!media) {
     return (
       <div className="work-media-placeholder">
@@ -128,19 +161,22 @@ function WorkMedia({ media, title }) {
     );
   }
   if (media.type === 'video') {
-    return <video src={media.src} autoPlay loop muted playsInline />;
+    // 「視差効果を減らす」設定の人には動かさず静止画だけを出す
+    if (reduceMotion && media.poster) {
+      return <img src={media.poster} alt={title} loading="lazy" />;
+    }
+    return (
+      <video autoPlay loop muted playsInline preload="metadata" poster={media.poster} aria-label={title}>
+        {media.webm && <source src={media.webm} type="video/webm" />}
+        {media.mp4 && <source src={media.mp4} type="video/mp4" />}
+      </video>
+    );
   }
-  return (
-    <img
-      src={media.src}
-      alt={title}
-      loading="lazy"
-      style={media.fit ? { objectFit: media.fit, background: media.background } : undefined}
-    />
-  );
+  return <img src={media.src} alt={title} loading="lazy" />;
 }
 
 function WorkCard({ work }) {
+  const t = useText();
   return (
     <motion.article variants={fadeInUp} className="glass-panel work-card">
       <div className="work-media">
@@ -149,15 +185,11 @@ function WorkCard({ work }) {
       <div className="work-content">
         <div className="card-header">
           <span className="badge">{work.category}</span>
-          <span className="year">{work.year}</span>
+          <span className="year">{t(work.year)}</span>
         </div>
-        <h3 className="card-title">
-          {work.title}
-          {work.subtitle && <span className="title-ja">{work.subtitle}</span>}
-        </h3>
+        <h3 className="card-title">{work.title}</h3>
         {work.platform && <p className="platform">{work.platform}</p>}
-        <p className="description">{work.description}</p>
-        {work.descriptionEn && <p className="description en">{work.descriptionEn}</p>}
+        <p className="description">{t(work.description)}</p>
         {work.credits && <p className="credits">{work.credits}</p>}
         {work.links?.length > 0 && (
           <div className="work-links">
@@ -178,96 +210,103 @@ function WorkCard({ work }) {
   );
 }
 
-function App() {
+function Page() {
+  const t = useText();
   const year = new Date().getFullYear();
 
   return (
-    <div className="app-container">
-      <div className="container">
-        <Hero />
+    <div className="container">
+      <Hero />
 
-        <motion.section
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-100px' }}
-          variants={stagger}
-          className="section"
-          id="works"
-        >
-          <div className="section-title">
-            <PiSparkle className="title-icon" />
-            <h2>Works</h2>
-          </div>
-          <p className="section-description">
-            akiRAM と soncho の共同制作作品。
-            <br />
-            <span className="en">Projects made together by akiRAM and soncho.</span>
-          </p>
-          <div className="works-grid">
-            {works.map((work) => (
-              <WorkCard key={work.title} work={work} />
-            ))}
-          </div>
-        </motion.section>
+      <motion.section
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={stagger}
+        className="section"
+        id="works"
+      >
+        <div className="section-title">
+          <PiSparkle className="title-icon" />
+          <h2>Works</h2>
+        </div>
+        <div className="works-grid">
+          {works.map((work) => (
+            <WorkCard key={work.title} work={work} />
+          ))}
+        </div>
+      </motion.section>
 
-        <motion.section
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          variants={stagger}
-          className="section"
-          id="contact"
-        >
-          <div className="section-title">
-            <PiEnvelope className="title-icon" />
-            <h2>Contact</h2>
-          </div>
-          <p className="section-description">
-            作品やお仕事に関するお問い合わせはこちらから。
-            <br />
-            <span className="en">For inquiries, please contact us below.</span>
-          </p>
-          <div className="contact-grid">
+      <motion.section
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true }}
+        variants={stagger}
+        className="section"
+        id="contact"
+      >
+        <div className="section-title">
+          <PiEnvelope className="title-icon" />
+          <h2>Contact</h2>
+        </div>
+        <p className="section-description">{t(ui.contactLead)}</p>
+        <div className="contact-grid">
+          <motion.div variants={fadeInUp}>
+            <EmailCard email={contact.email} />
+          </motion.div>
+          {contact.x && (
             <motion.div variants={fadeInUp}>
-              <EmailCard email={contact.email} />
+              <a
+                href={`https://x.com/${contact.x}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel contact-card"
+              >
+                <div className="contact-icon-wrapper x-bg">
+                  <PiXLogo size={28} />
+                </div>
+                <div className="contact-info">
+                  <h3>X</h3>
+                  <p>@{contact.x}</p>
+                </div>
+                <PiArrowSquareOut size={16} className="contact-arrow" />
+              </a>
             </motion.div>
-            {contact.x && (
-              <motion.div variants={fadeInUp}>
-                <a
-                  href={`https://x.com/${contact.x}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-panel contact-card"
-                >
-                  <div className="contact-icon-wrapper x-bg">
-                    <PiXLogo size={28} />
-                  </div>
-                  <div className="contact-info">
-                    <h3>X</h3>
-                    <p>@{contact.x}</p>
-                  </div>
-                  <PiArrowSquareOut size={16} className="contact-arrow" />
-                </a>
-              </motion.div>
-            )}
-          </div>
-        </motion.section>
+          )}
+        </div>
+      </motion.section>
 
-        <footer className="footer">
-          <p>© {year} {brand.name}. All rights reserved.</p>
-          <p className="footer-links">
-            <a
-              href="https://github.com/SHIBRAMS/portal/blob/main/LICENSES.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              Licenses
-            </a>
-          </p>
-        </footer>
-      </div>
+      <footer className="footer">
+        <p>© {year} {brand.name}. All rights reserved.</p>
+        <p className="footer-links">
+          <a
+            href="https://github.com/SHIBRAMS/portal/blob/main/LICENSES.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            {t(ui.licenses)}
+          </a>
+        </p>
+      </footer>
     </div>
+  );
+}
+
+function App() {
+  const [lang, setLang] = useState('en');
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  return (
+    <LangContext.Provider value={lang}>
+      <div className="app-container">
+        <LangSwitch lang={lang} setLang={setLang} />
+        <Page />
+      </div>
+    </LangContext.Provider>
   );
 }
 
