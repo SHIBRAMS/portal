@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PiSparkle, PiEnvelope, PiXLogo, PiArrowSquareOut } from 'react-icons/pi';
-import { brand, works, contact, privacyPolicyUrl } from './data';
+import { brand, works, contact } from './data';
 import './index.css';
 
 const fadeInUp = {
@@ -249,12 +249,17 @@ function App() {
         </motion.section>
 
         <footer className="footer">
-          <nav className="footer-links">
-            <MaybeLink href={privacyPolicyUrl} className="footer-link">
-              Privacy Policy
-            </MaybeLink>
-          </nav>
           <p>© {year} {brand.name}. All rights reserved.</p>
+          <p className="footer-links">
+            <a
+              href="https://github.com/SHIBRAMS/portal/blob/main/LICENSES.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              Licenses
+            </a>
+          </p>
         </footer>
       </div>
     </div>

@@ -129,12 +129,11 @@ a.glass-panel:hover,
 
 /* Hero */
 .hero-section {
-  min-height: 55vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 4rem 0 3rem;
+  padding: 5rem 0 3.5rem;
 }
 
 .hero-content {
@@ -446,7 +445,7 @@ a.pill-link:hover {
 }
 
 .footer-links {
-  margin-bottom: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .footer-link {

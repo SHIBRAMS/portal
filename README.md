@@ -7,10 +7,9 @@ SHIBRAMS（akiRAM と soncho の制作ブランド）の1ページサイト。�
 `src/data.js` の `TODO` を埋めるだけです。空のままの項目は「準備中」と表示されます。
 
 - ロゴ: `public/images/` に置いて `brand.logoUrl` にパス
-- 作品: `works`（1つコピーして書き換えれば増やせる。先頭の作品は横長で大きく表示）
-- Oni Panic の画像・ストアURL・プライバシーポリシーURL: `works` の先頭
+- 作品: `works`（1つコピーして書き換えれば増やせる。上から書いた順に表示）
+- Oni Panic の画像・ストアURL: `works` の先頭
 - 連絡先: `contact.email`（必要なら `contact.x`）
-- サイト全体のプライバシーポリシー: `privacyPolicyUrl`
 
 ## 手元で確認
 

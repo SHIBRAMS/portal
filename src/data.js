@@ -41,24 +41,6 @@ export const works = [
     links: [
       // TODO: Meta Horizon Store のページが公開されたらURLを入れる
       { label: "Meta Horizon Store", url: "", primary: true },
-      // TODO: Oni Panic のプライバシーポリシーのURL（ストア申請で使うもの）
-      { label: "Privacy Policy", url: "" },
-    ],
-  },
-  {
-    title: "CATCHER IN THE BEACH",
-    subtitle: "VR玉入れゲーム",
-    category: "VR Game",
-    platform: "Meta Quest / PC VR",
-    year: "In development",
-    // TODO: 紹介文はitch.ioの「VR bean bag toss game」から書き起こしたもの。必要なら書き足す
-    description: "ビーチを舞台にした VR 玉入れゲーム。itch.io で Quest 版と PC VR 版を無料配布中。",
-    descriptionEn: "A VR bean bag toss game on the beach. Free on itch.io for Meta Quest and PC VR.",
-    credits: "SHIBRAMS",
-    media: { type: "youtube", id: "pnQUR8hd7Fs" },
-    links: [
-      { label: "itch.io", url: "https://shibrams.itch.io/catcher-in-the-beach", primary: true },
-      { label: "YouTube", url: "https://www.youtube.com/watch?v=pnQUR8hd7Fs" },
     ],
   },
   {
@@ -88,6 +70,36 @@ export const works = [
     links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=JxSERL5VrX4", primary: true }],
   },
   {
+    title: "BOOTH Shop",
+    subtitle: "SHIBRAMS",
+    category: "3D Assets",
+    platform: "VRChat / Resonite",
+    year: "Ongoing",
+    description:
+      "akiRAM と soncho が制作した VRChat・Resonite 向けのアクセサリーやワールドアセットを BOOTH で配布・販売しています。丸ノコヘイロー、サイドシールドサングラス、フィルムキーチェーン、ヴィンテージホーンスピーカーなど。",
+    descriptionEn:
+      "Accessories and world assets for VRChat and Resonite, made by akiRAM and soncho and available on BOOTH.",
+    credits: "akiRAM & soncho",
+    media: { type: "image", src: "/images/booth-shop.webp" },
+    links: [{ label: "BOOTH", url: "https://shibrams.booth.pm/", primary: true }],
+  },
+  {
+    title: "CATCHER IN THE BEACH",
+    subtitle: "VR玉入れゲーム",
+    category: "VR Game",
+    platform: "Meta Quest / PC VR",
+    year: "In development",
+    // TODO: 紹介文はitch.ioの「VR bean bag toss game」から書き起こしたもの。必要なら書き足す
+    description: "ビーチを舞台にした VR 玉入れゲーム。itch.io で Quest 版と PC VR 版を無料配布中。",
+    descriptionEn: "A VR bean bag toss game on the beach. Free on itch.io for Meta Quest and PC VR.",
+    credits: "SHIBRAMS",
+    media: { type: "youtube", id: "pnQUR8hd7Fs" },
+    links: [
+      { label: "itch.io", url: "https://shibrams.itch.io/catcher-in-the-beach", primary: true },
+      { label: "YouTube", url: "https://www.youtube.com/watch?v=pnQUR8hd7Fs" },
+    ],
+  },
+  {
     title: "Vket2024 Winter",
     subtitle: "出展ブース",
     category: "Booth",
@@ -112,6 +124,3 @@ export const contact = {
   // TODO: X のアカウント（@なし）。使わないなら空のまま
   x: "",
 };
-
-// TODO: サイト全体のプライバシーポリシーのURL（Oni Panic と同じなら同じURLでOK）
-export const privacyPolicyUrl = "";
