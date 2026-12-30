@@ -25,14 +25,14 @@ export const brand = {
 // links の url が "" のものは「準備中」表示になります。
 export const works = [
   {
-    title: "Oni Panic",
-    category: "VR Game",
+    title: "ONI PANIC!",
+    category: "MR Game",
     platform: "Meta Quest",
     // TODO: 発売日が決まったら確認・修正
     year: { en: "Coming Feb 3, 2027", ja: "2027年2月3日 発売予定" },
     description: {
-      en: "A Setsubun VR game for Meta Quest. Throw beans and chase the oni away!",
-      ja: "節分がテーマの Meta Quest 向けVRゲーム。豆を投げて鬼を追い払おう！",
+      en: "A mixed reality action game for Meta Quest 3 / 3S, inspired by Setsubun. Throw lucky beans with your bare hands and chase the oni out of your own room!",
+      ja: "節分をモチーフにした Meta Quest 3 / 3S 向けのMR（複合現実）アクションゲーム。素手で福豆を投げて、自分の部屋から鬼を追い出そう！",
     },
     credits: "akiRAM & soncho",
     // TODO: キービジュアルを public/images/ に置いて { type: "image", src: "/images/onipanic.webp" } に
@@ -40,6 +40,7 @@ export const works = [
     links: [
       // TODO: Meta Horizon Store のページが公開されたらURLを入れる
       { label: "Meta Horizon Store", url: "", primary: true },
+      { label: "Privacy Policy", url: "https://docs.google.com/document/d/1UrnE38E6jqsQVzCXostiIydUXA8tDcZG0aKOsJe1l6E/edit" },
     ],
   },
   {
