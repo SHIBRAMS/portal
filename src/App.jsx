@@ -94,14 +94,12 @@ function Hero() {
         transition={{ duration: 0.8 }}
         className="hero-content"
       >
-        {brand.logoUrl ? (
-          <img className="brand-logo" src={brand.logoUrl} alt={brand.name} />
-        ) : (
-          <h1 className="hero-title">
-            <span className="text-gradient">{brand.name}</span>
-          </h1>
+        {brand.logoUrl && (
+          <img className="brand-logo" src={brand.logoUrl} alt="" width="800" height="640" />
         )}
-        {brand.logoUrl && <h1 className="visually-hidden">{brand.name}</h1>}
+        <h1 className="hero-title">
+          <span className="text-gradient">{brand.name}</span>
+        </h1>
         <p className="hero-subtitle">{brand.tagline}</p>
         <p className="hero-description">{brand.description}</p>
         <p className="hero-description en">{brand.descriptionEn}</p>

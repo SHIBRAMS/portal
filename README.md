@@ -6,7 +6,7 @@ SHIBRAMS（akiRAM と soncho の制作ブランド）の1ページサイト。�
 
 `src/data.js` の `TODO` を埋めるだけです。空のままの項目は「準備中」と表示されます。
 
-- ロゴ: `public/images/` に置いて `brand.logoUrl` にパス
+- ロゴ: `brand.logoUrl`（今は `public/images/shibrams_logo.webp`）。テーマカラーは `src/index.css` の `--accent`（#F0A500）
 - 作品: `works`（1つコピーして書き換えれば増やせる。上から書いた順に表示）
 - Oni Panic の画像・ストアURL: `works` の先頭
 - 連絡先: `contact.email`（必要なら `contact.x`）

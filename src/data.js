@@ -7,9 +7,8 @@
 
 export const brand = {
   name: "SHIBRAMS",
-  // TODO: ロゴ画像を public/images/ に置いて、ここにパスを書く（例: "/images/shibrams_logo.png"）
-  // 空のままなら文字のロゴを表示します。
-  logoUrl: "",
+  // ロゴ画像（public/images/ に置いたもの）。空にするとロゴなしで文字だけになります。
+  logoUrl: "/images/shibrams_logo.webp",
   tagline: "Games / XR / Visual",
   description:
     "SHIBRAMS（シブラムス）は akiRAM と soncho による共同の制作ブランドです。\nVR / XR のゲームや体験、映像、3Dアセットを作っています。",
