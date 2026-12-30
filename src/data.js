@@ -51,7 +51,7 @@ export const works = [
       en: "A flashy VR wire-loop game. Winner of the MMC25 “Other-Misc” category.",
       ja: "派手な演出のVRイライラ棒。MMC25 “Other-Misc” 部門で優勝。",
     },
-    credits: "akiRAM, soncho, and more",
+    credits: "akiRAM & soncho",
     media: {
       type: "video",
       webm: "/images/shock.webm",
@@ -100,7 +100,7 @@ export const works = [
     title: "CATCHER IN THE BEACH",
     category: "VR Game",
     platform: "Meta Quest / PC VR",
-    year: "In development",
+    year: { en: "Completed", ja: "完成" },
     description: {
       en: "A VR bean bag toss game on the beach. Free on itch.io.",
       ja: "ビーチが舞台のVR玉入れゲーム。itch.io で無料配布中。",
