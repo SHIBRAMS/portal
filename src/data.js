@@ -105,8 +105,10 @@ export const works = [
 ];
 
 export const contact = {
-  // TODO: 問い合わせ用のメールアドレス
-  email: "",
+  // TODO: 問い合わせ用のメールアドレスを「@の前」と「@の後」に分けて入れる
+  //   例: info@example.com → user: "info", domain: "example.com"
+  // クローラーに拾われにくいよう、ページ上ではクリックされたときに初めてアドレスを組み立てて表示します。
+  email: { user: "", domain: "" },
   // TODO: X のアカウント（@なし）。使わないなら空のまま
   x: "",
 };

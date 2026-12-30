@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PiSparkle, PiEnvelope, PiXLogo, PiArrowSquareOut } from 'react-icons/pi';
 import { brand, works, contact, privacyPolicyUrl } from './data';
@@ -28,6 +29,59 @@ function MaybeLink({ href, children, className, external = true }) {
     >
       {children}
     </a>
+  );
+}
+
+// メールアドレスはHTMLやJSの中に「user@domain」の形で置かず、
+// クリックされたときに初めて組み立てて表示・mailto: リンクにする（クローラー対策）。
+function buildAddress(email) {
+  if (!email?.user || !email?.domain) return '';
+  return [email.user, String.fromCharCode(64), email.domain].join('');
+}
+
+function EmailCard({ email }) {
+  const [address, setAddress] = useState('');
+  const ready = Boolean(email?.user && email?.domain);
+
+  const card = (
+    <>
+      <div className="contact-icon-wrapper email-bg">
+        <PiEnvelope size={28} />
+      </div>
+      <div className="contact-info">
+        <h3>Email</h3>
+        {ready && !address && <p>クリックでアドレスを表示 / Click to show</p>}
+        {address && <p>{address}</p>}
+      </div>
+    </>
+  );
+
+  if (!ready) {
+    return (
+      <span className="glass-panel contact-card is-pending" aria-disabled="true">
+        {card}
+        <span className="pending-label">準備中</span>
+      </span>
+    );
+  }
+
+  if (address) {
+    return (
+      <a className="glass-panel contact-card" href={`mailto:${address}`}>
+        {card}
+        <PiArrowSquareOut size={16} className="contact-arrow" />
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className="glass-panel contact-card contact-button"
+      onClick={() => setAddress(buildAddress(email))}
+    >
+      {card}
+    </button>
   );
 }
 
@@ -170,19 +224,7 @@ function App() {
           </p>
           <div className="contact-grid">
             <motion.div variants={fadeInUp}>
-              <MaybeLink
-                href={contact.email ? `mailto:${contact.email}` : ''}
-                className="glass-panel contact-card"
-                external={false}
-              >
-                <div className="contact-icon-wrapper email-bg">
-                  <PiEnvelope size={28} />
-                </div>
-                <div className="contact-info">
-                  <h3>Email</h3>
-                  {contact.email && <p>{contact.email}</p>}
-                </div>
-              </MaybeLink>
+              <EmailCard email={contact.email} />
             </motion.div>
             {contact.x && (
               <motion.div variants={fadeInUp}>
