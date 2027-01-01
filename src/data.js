@@ -78,6 +78,28 @@ export const works = [
     links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=JxSERL5VrX4", primary: true }],
   },
   {
+    title: "Interface Tail",
+    category: "3D Assets",
+    platform: "VRChat",
+    year: "2022 – 2025",
+    description: {
+      en: "Avatar tails made of cables and connectors: RCA, PS/2, LAN, power plugs and more. Three packs released as “Connector Tail”. We built our own Unity tool to generate the many color and thickness variations, so the lineup can keep growing.",
+      ja: "RCA・PS/2・LAN・電源プラグなど、いろいろなケーブル端子をモチーフにしたアバター用アクセサリー「端子しっぽ」。第3弾まで公開中。大量の色・太さ違いは自作のUnityツールで自動生成し、種類を増やしやすい制作フローにしています。",
+    },
+    credits: "akiRAM & soncho",
+    media: {
+      type: "video",
+      webm: "/images/interface-tail.webm",
+      mp4: "/images/interface-tail.mp4",
+      poster: "/images/interface-tail-poster.webp",
+    },
+    links: [
+      { label: "BOOTH", url: "https://akiram.booth.pm/items/7122979", primary: true },
+      { label: "YouTube", url: "https://www.youtube.com/watch?v=RdOSJgLfRLQ" },
+      { label: "Workflow", url: "/images/interface-tail-workflow.webp" },
+    ],
+  },
+  {
     title: "BOOTH Shop",
     category: "3D Assets",
     platform: "VRChat / Resonite",
