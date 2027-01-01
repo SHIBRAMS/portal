@@ -35,12 +35,10 @@ export const works = [
       ja: "節分をモチーフにした Meta Quest 3 / 3S 向けのMR（複合現実）アクションゲーム。素手で福豆を投げて、自分の部屋から鬼を追い出そう！",
     },
     credits: "akiRAM & soncho",
-    // TODO: キービジュアルを public/images/ に置いて { type: "image", src: "/images/onipanic.webp" } に
-    media: null,
+    media: { type: "image", src: "/images/onipanic.webp" },
     links: [
       // TODO: Meta Horizon Store のページが公開されたらURLを入れる
       { label: "Meta Horizon Store", url: "", primary: true },
-      { label: "Privacy Policy", url: "https://docs.google.com/document/d/1UrnE38E6jqsQVzCXostiIydUXA8tDcZG0aKOsJe1l6E/edit" },
     ],
   },
   {
